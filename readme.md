@@ -1,0 +1,5 @@
+Keputusan desain utama saya memutuskan untuk memecah kode menjadi beberapa komponen spesialis, layaknya sebuah tim kerja yang dimana ada bagian yang khusus hanya mengurus database, ada yang khusus menghitung angka (vektor), dan ada yang melayani permintaan pengguna (API). 
+
+Keuntungannya, sekarang bisa mengganti Qdrant dengan database lain dengan sangat mudah. Namun, kerugiannya adalah kita tidak bisa menggunakan fitur-fitur spesifik milik Qdrant secara langsung, karena kode harus dijaga agar tetap sederhana supaya versi RAM tetap bisa mengimbanginya.
+
+Peningkatan kemudahan perawatan versi ini menghilangkan 1 file sebagai semua proses antar kode. Sebelumnya, semua fungsi saling bergantung pada variabel global yang rawan konflik. Sekarang, setiap komponen terisolasi di dalam class masing-masing. Artinya, jika kita ingin memperbaiki kesalahan pada logika pencarian, kita bisa melakukannya dengan tenang tanpa perlu takut akan merusak bagian API web atau koneksi database.
